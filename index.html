@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20372f">
+  <meta name="description" content="MakkaStore - متجر متخصص في الأزياء الإسلامية والعطور والبخور والإكسسوارات المختارة.">
+  <title>MakkaStore | مكّة ستور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">أناقة بهوية إسلامية · التوصيل إلى جميع أنحاء المغرب · الدفع عند الاستلام</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="MakkaStore الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 42 14.5v19L24 44 6 33.5v-19L24 4Z"/><path d="M15 29V18l9-5 9 5v11l-9 5-9-5Z"/><path d="M19 27V20l5-3 5 3v7l-5 3-5-3Z"/></svg></span>
+      <span class="brand-word"><b>MAKKA<span>STORE</span></b><small>مكّة ستور</small></span>
+    </a>
+    <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="ابحث عن عباءة، عطر، بخور..." aria-label="ابحث في المنتجات"><button aria-label="بحث">⌕</button></form>
+    <nav class="header-actions"><a href="vendor.html">فضاء الموردين</a><a href="rules.html">ضوابط المنصة</a><button class="cart-button" id="openCart">السلة <span id="cartCount">0</span></button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">اختيارات منتقاة بعناية</span>
+        <h1>جمال الاختيار،<br><em>وسموّ القيم.</em></h1>
+        <p>وجهتك للأزياء الإسلامية والعطور والعود والإكسسوارات، بتجربة تسوق تراعي الحشمة والصدق وجودة المنتج.</p>
+        <a class="button button-gold" href="#products">اكتشف التشكيلة <span>←</span></a>
+        <div class="hero-points"><span>✓ منتجات يراجعها فريقنا</span><span>✓ الدفع عند الاستلام</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"></div>
+        <div class="hero-stamp"><b>MK</b><small>MODEST<br>SELECTION</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><b>منتجات معتمدة</b><small>مراجعة قبل النشر</small></div>
+      <div><b>صور بلا أشخاص</b><small>عرض يحترم ضوابط المنصة</small></div>
+      <div><b>الدفع عند الاستلام</b><small>اطلب وادفع عند التوصل</small></div>
+      <div><b>خدمة الزبائن</b><small>تواصل واضح ومباشر</small></div>
+    </section>
+
+    <section class="section categories-section">
+      <div class="section-heading"><div><span class="eyebrow">تسوّق حسب القسم</span><h2>أقسام <em>مكّة ستور</em></h2></div><p>منتجات مختارة تجمع بين الذوق والاحتشام.</p></div>
+      <div class="category-grid">
+        <button class="category-card cat-fashion" data-category="fashion"><span>01</span><b>الأزياء الإسلامية</b><small>عباءات · جلابيب · خُمُر</small></button>
+        <button class="category-card cat-perfume" data-category="perfume"><span>02</span><b>العطور</b><small>عطور · زيوت عطرية</small></button>
+        <button class="category-card cat-bakhoor" data-category="bakhoor"><span>03</span><b>البخور والعود</b><small>عود · بخور · معمول</small></button>
+        <button class="category-card cat-watches" data-category="watches"><span>04</span><b>الساعات</b><small>ساعات مختارة</small></button>
+        <button class="category-card cat-accessories" data-category="accessories"><span>05</span><b>إكسسوارات النساء</b><small>حقائب · مستلزمات الحجاب</small></button>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading"><div><span class="eyebrow">تشكيلة المتجر</span><h2>منتجات <em>مختارة</em></h2></div><div class="product-controls"><select id="sortSelect" aria-label="ترتيب المنتجات"><option value="featured">الأبرز أولاً</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select><button class="text-button" id="showAll">عرض الكل ←</button></div></div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="fashion">الأزياء</button><button class="filter" data-filter="perfume">العطور</button><button class="filter" data-filter="bakhoor">البخور</button><button class="filter" data-filter="watches">الساعات</button><button class="filter" data-filter="accessories">الإكسسوارات</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="demo-note">المعروض حالياً عينات تصميم توضيحية وليست منتجات للبيع. تُستبدل بمنتجات الموردين بعد التحقق والموافقة.</p>
+    </section>
+
+    <section class="editorial">
+      <div class="editorial-image"></div>
+      <div><span class="eyebrow">معاييرنا</span><h2>التجارة أمانة،<br><em>والجودة التزام.</em></h2><p>لا يُنشر أي منتج قبل مراجعة بياناته وصوره ووصفه. ونلزم الموردين بالصدق في المصدر والمكونات والمقاسات والسعر.</p><a class="button button-outline" href="rules.html">اقرأ النظام العام</a></div>
+    </section>
+
+    <section class="section supplier-cta">
+      <div><span class="eyebrow">هل أنت مورد؟</span><h2>انضم إلى شبكة <em>MakkaStore</em></h2><p>اعرض منتجاتك ضمن متجر متخصص، بعد مراجعة طلب الانضمام والمنتجات وفق النظام العام.</p></div>
+      <a class="button button-dark" href="vendor.html">طلب الانضمام كمورد ←</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M24 4 42 14.5v19L24 44 6 33.5v-19L24 4Z"/><path d="M15 29V18l9-5 9 5v11l-9 5-9-5Z"/></svg></span><span class="brand-word"><b>MAKKA<span>STORE</span></b><small>مكّة ستور</small></span></div><p>أناقة بهوية إسلامية، وتجارة تقوم على الأمانة والوضوح.</p></div>
+    <div><b>روابط مهمة</b><a href="rules.html">النظام العام</a><a href="rules.html#privacy">الخصوصية</a><a href="rules.html#returns">الاستبدال والإرجاع</a></div>
+    <div><b>التواصل</b><a href="mailto:contact@makkastore.ma">contact@makkastore.ma</a><small>يُستبدل البريد ببيانات التواصل الرسمية عند الإطلاق.</small></div>
+    <div class="copyright">© <span id="year"></span> MakkaStore. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+    <div class="drawer-head"><h3>سلة المشتريات</h3><button id="closeCart" class="close-button">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">سلتك فارغة حالياً.</p></div>
+    <div class="cart-total"><span>المجموع</span><b id="cartTotal">0.00 د.م.</b></div>
+    <button class="button button-dark full" id="checkoutButton">متابعة الطلب</button>
+    <small class="muted">الدفع عند الاستلام. لا يتم تحصيل أي مبلغ عبر هذه النسخة التجريبية.</small>
+  </aside>
+
+  <dialog id="checkoutDialog" class="checkout-dialog">
+    <form id="checkoutForm" method="dialog">
+      <div class="drawer-head"><h3>بيانات التوصيل</h3><button type="button" id="closeCheckout" class="close-button">×</button></div>
+      <label>الاسم الكامل<input name="name" required minlength="3" autocomplete="name"></label>
+      <label>رقم الهاتف<input name="phone" required inputmode="tel" pattern="[0-9+ ]{9,15}" placeholder="06XXXXXXXX"></label>
+      <label>المدينة<input name="city" required></label>
+      <label>العنوان بالتفصيل<textarea name="address" required rows="3"></textarea></label>
+      <label>ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>
+      <p class="muted">هذه نسخة أولية محلية: لا يُرسل الطلب إلى متجر فعلي قبل ربط قاعدة البيانات وخدمة التأكيد.</p>
+      <button class="button button-dark full" type="submit">تسجيل طلب تجريبي بالدفع عند الاستلام</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
