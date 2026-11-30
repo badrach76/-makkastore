@@ -1,13 +1,5 @@
-const products = [
- {id:"p1",name:"عباءة واسعة بقصة مستقيمة",category:"fashion",label:"أزياء إسلامية",price:349,tag:"اختيارنا",image:"assets/fashion.svg"},
- {id:"p2",name:"خمار طويل بلون هادئ",category:"fashion",label:"أزياء إسلامية",price:129,tag:"جديد",image:"assets/hijab.svg"},
- {id:"p3",name:"عطر شرقي بعبوة أنيقة",category:"perfume",label:"العطور",price:189,tag:"مميز",image:"assets/perfume.svg"},
- {id:"p4",name:"مجموعة بخور وعود",category:"bakhoor",label:"البخور والعود",price:159,tag:"اختيارنا",image:"assets/bakhoor.svg"},
- {id:"p5",name:"ساعة كلاسيكية",category:"watches",label:"الساعات",price:279,tag:"جديد",image:"assets/watch.svg"},
- {id:"p6",name:"حقيبة نسائية بتصميم بسيط",category:"accessories",label:"إكسسوارات النساء",price:229,tag:"مميز",image:"assets/accessories.svg"},
- {id:"p7",name:"زيت عطري مركز",category:"perfume",label:"العطور",price:89,tag:"جديد",image:"assets/perfume.svg"},
- {id:"p8",name:"مبخرة بتصميم أنيق",category:"bakhoor",label:"البخور والعود",price:119,tag:"اختيارنا",image:"assets/bakhoor.svg"}
-];
+// لا تعرض المنصة منتجات افتراضية أو غير معتمدة؛ تضاف المنتجات بعد ربط قاعدة البيانات وموافقة الإدارة.
+const products = [];
 let activeCategory="all", searchTerm="", cart=JSON.parse(localStorage.getItem("mk-cart")||"[]");
 const grid=document.getElementById("productGrid");
 const mad=n=>`${n.toFixed(2)} د.م.`;
@@ -15,7 +7,7 @@ function renderProducts(){
  let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&(`${p.name} ${p.label}`).includes(searchTerm));
  const sort=document.getElementById("sortSelect")?.value;
  if(sort==="low")list.sort((a,b)=>a.price-b.price); if(sort==="high")list.sort((a,b)=>b.price-a.price);
- grid.innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span></div><div class="product-info"><small>${p.label}</small><h3>${p.name}</h3><div class="product-meta"><b>${mad(p.price)}</b><span>عينة تصميم</span></div><button class="add-button" data-add="${p.id}">أضف إلى السلة +</button></div></article>`).join(""):`<p>لا توجد منتجات مطابقة لبحثك.</p>`;
+ grid.innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span></div><div class="product-info"><small>${p.label}</small><h3>${p.name}</h3><div class="product-meta"><b>${mad(p.price)}</b><span>عينة تصميم</span></div><button class="add-button" data-add="${p.id}">أضف إلى السلة +</button></div></article>`).join(""):`<p class="empty-state">لا توجد منتجات منشورة حالياً. ستظهر هنا المنتجات التي تعتمدها إدارة المتجر.</p>`;
 }
 function saveCart(){localStorage.setItem("mk-cart",JSON.stringify(cart));renderCart()}
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);found?found.qty++:cart.push({...p,qty:1});saveCart();toast("أضيف المنتج إلى سلتك")}

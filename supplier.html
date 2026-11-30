@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#182b25"><title>فضاء الموردين | MakkaStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="portal-page">
+<header class="portal-header"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M24 4 42 14.5v19L24 44 6 33.5v-19L24 4Z"/><path d="M15 29V18l9-5 9 5v11l-9 5-9-5Z"/></svg></span><span class="brand-word"><b>MAKKA<span>STORE</span></b><small>فضاء الموردين</small></span></a><a class="portal-back" href="index.html">العودة إلى المتجر ←</a></header>
+<main class="portal-shell">
+  <section class="portal-intro"><span class="eyebrow">MAKKASTORE PARTNERS</span><h1>إدارة أعمالك<br><em>من مكان واحد.</em></h1><p>فضاء مخصص للموردين المعتمدين لإدارة المنتجات والمخزون والطلبات ومتابعة حالة المراجعة.</p><div class="portal-benefits"><span>مراجعة قبل النشر</span><span>إدارة مستقلة للمنتجات</span><span>متابعة الطلبات</span></div></section>
+  <section class="portal-card" id="authCard">
+    <div class="portal-tabs"><button class="portal-tab active" data-tab="login">تسجيل الدخول</button><button class="portal-tab" data-tab="register">إنشاء حساب مورد</button></div>
+    <form id="loginForm" class="portal-form"><h2>مرحباً بعودتك</h2><p class="form-sub">سجّل الدخول إلى حساب المورد الخاص بك.</p><label>البريد الإلكتروني<input type="email" name="email" required autocomplete="email"></label><label>كلمة المرور<input type="password" name="password" required minlength="8" autocomplete="current-password"></label><button class="button button-dark full" type="submit">الدخول إلى حسابي</button></form>
+    <form id="registerForm" class="portal-form" hidden><h2>إنشاء حساب مورد</h2><p class="form-sub">أنشئ حساباً خاصاً بمؤسستك. لن تظهر منتجاتك للزبائن قبل اعتمادها.</p><div class="form-two"><label>الاسم التجاري<input name="business_name" required minlength="2"></label><label>اسم المسؤول<input name="contact_name" required></label></div><div class="form-two"><label>البريد الإلكتروني<input type="email" name="email" required autocomplete="email"></label><label>رقم الهاتف<input name="phone" required inputmode="tel"></label></div><div class="form-two"><label>المدينة<input name="city" required></label><label>القسم<select name="category" required><option value="">اختر القسم</option><option value="fashion">الأزياء الإسلامية</option><option value="perfume">العطور</option><option value="bakhoor">البخور والعود</option><option value="watches">الساعات</option><option value="accessories">إكسسوارات النساء</option></select></label></div><label>تعريف بالنشاط ومصدر المنتجات<textarea name="source_description" rows="3" required></textarea></label><label>كلمة المرور<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><label class="checkline"><input type="checkbox" name="rules" required> أوافق على <a href="supplier-rules.html" target="_blank">النظام الداخلي الخاص بالموردين</a>.</label><button class="button button-dark full" type="submit">إنشاء حساب وإرسال طلب الاعتماد</button></form>
+    <div id="portalMessage" class="portal-message" role="status" hidden></div>
+    <p class="portal-footnote">تفعيل الحساب التجاري ونشر المنتجات يخضعان لمراجعة إدارة MakkaStore.</p>
+  </section>
+  <section class="portal-dashboard" id="supplierDashboard" hidden>
+    <div class="dashboard-head"><div><span class="eyebrow">SUPPLIER DASHBOARD</span><h2>مرحباً، <span id="supplierName">المورد</span></h2><p id="supplierStatus">حالة الحساب</p></div><button class="button button-outline" id="logoutButton">تسجيل الخروج</button></div>
+    <div class="dashboard-stats"><article><small>حالة الحساب</small><b id="statStatus">قيد المراجعة</b></article><article><small>منتجاتك</small><b id="statProducts">0</b></article><article><small>الطلبات المسندة</small><b id="statOrders">—</b></article></div>
+    <div class="dashboard-panel"><div class="panel-heading"><div><h3>منتجاتي</h3><p>أضف منتجاتك للمراجعة. لا تنشر تلقائياً.</p></div><button class="button button-dark" id="showProductForm">إضافة منتج +</button></div><form id="productForm" class="product-entry" hidden><div class="form-two"><label>اسم المنتج<input name="name" required></label><label>القسم<select name="category" required><option value="fashion">الأزياء الإسلامية</option><option value="perfume">العطور</option><option value="bakhoor">البخور والعود</option><option value="watches">الساعات</option><option value="accessories">إكسسوارات النساء</option></select></label></div><div class="form-two"><label>السعر بالدرهم<input name="price_mad" type="number" min="0.01" step="0.01" required></label><label>الكمية المتوفرة<input name="stock_quantity" type="number" min="0" step="1" required></label></div><label>وصف المنتج<input name="description" required></label><label>رابط صورة المنتج<input name="image_url" type="url" placeholder="https://..." required></label><button class="button button-dark" type="submit">إرسال للمراجعة</button></form><div id="supplierProducts" class="supplier-products"><p class="empty-state">لم تضف أي منتج بعد.</p></div></div>
+  </section>
+  <p class="setup-warning" id="setupWarning">يلزم إعداد مفاتيح Supabase وربط قاعدة البيانات لتفعيل إنشاء الحسابات وتسجيل الدخول بشكل آمن. لا تستخدم هذه الصفحة لتخزين كلمات المرور محلياً.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase/config.js"></script><script src="supplier.js"></script>
+</body></html>
